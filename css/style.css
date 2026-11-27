@@ -49,15 +49,58 @@ iframe {
 
 /* NAVBAR */
 .navbar {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
-    z-index: 10;
+    z-index: 100;
     display: flex;
     width: 100%;
-    padding: clamp(12px, 2.2vw, 18px) clamp(16px, 4.5vw, 64px);
-    align-items: flex-start;
+    height: 100px;
+    align-items: center;
     justify-content: space-between;
+    background: transparent;
+}
+
+.navbar::before {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 0;
+    width: min(94%, 780px);
+    height: 62px;
+    transform: translateX(-50%) scale(0.96);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(12px);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.35s ease,
+        transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.navbar.is-scrolled {
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.navbar.is-scrolled::before {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+
+.navbar.is-scrolled .logo {
+    width: 48px;
+}
+
+.history-section,
+.cards-section,
+.site-footer {
+    scroll-margin-top: 100px;
 }
 
 /* LOGO */
@@ -65,22 +108,64 @@ iframe {
     width: clamp(58px, 6vw, 75px);
     height: auto;
     object-fit: contain;
+    transition: width 0.55s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .logo-text {
+    position: absolute;
+    top: 12px;
+    left: clamp(16px, 4.5vw, 64px);
+    z-index: 1;
     color: #ffffff;
     font-size: 15px;
     font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
+    transition:
+        left 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+        top 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+        color 0.25s ease;
+}
+
+.navbar.is-scrolled .logo-text {
+    top: 17px;
+    left: max(calc(3% + 16px), calc(50% - 334px));
+    color: #102a43;
 }
 
 /* MENU */
 .nav-links {
+    position: absolute;
+    left: 50%;
+    top: 42px;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: clamp(12px, 2.6vw, 38px);
-    padding-top: 4px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: transparent;
+    transform: translate(-50%, -50%);
+    transition:
+        gap 0.4s ease,
+        top 0.4s ease;
+}
+
+.navbar.is-scrolled .nav-links {
+    gap: clamp(8px, 1.2vw, 16px);
+    top: 41px;
+}
+
+.navbar.is-scrolled .nav-links a {
+    color: #263649;
+}
+
+.navbar.is-scrolled .nav-links .nav-home {
+    color: #263649;
+}
+
+.navbar.is-scrolled .nav-links a:hover {
+    color: #3fc5ff;
 }
 
 .nav-links a {
@@ -90,11 +175,36 @@ iframe {
     font-weight: 700;
     letter-spacing: clamp(0px, 0.02vw, 0.2px);
     text-decoration: none;
-    transition: color 0.3s;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.nav-links .nav-home {
+    color: #f2f8ff;
 }
 
 .nav-links a:hover {
-    color: #b9e8ff;
+    color: #3fc5ff;
+}
+
+.nav-links a:active,
+.nav-links a:focus-visible,
+.nav-links a.is-active {
+    color: #3fc5ff;
+}
+
+.nav-links .nav-home.is-active {
+    color: #3fc5ff;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+.navbar.is-scrolled .nav-links a:active,
+.navbar.is-scrolled .nav-links a:focus-visible,
+.navbar.is-scrolled .nav-links a.is-active {
+    color: #3fc5ff;
 }
 
 /* TEKS UTAMA */
@@ -215,6 +325,21 @@ iframe {
         0 14px 32px rgba(5, 123, 233, 0.24);
 }
 
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.is-visible:hover {
+    transform: translateY(-6px);
+}
+
 .card-icon {
     display: flex;
     width: 56px;
@@ -331,6 +456,10 @@ iframe {
     padding: 0;
 }
 
+.achievement-card[hidden] {
+    display: none;
+}
+
 .achievement-image {
     width: 100%;
     height: 180px;
@@ -338,6 +467,12 @@ iframe {
     object-fit: cover;
     display: block;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: zoom-in;
+}
+
+.achievement-image:focus-visible {
+    outline: 3px solid #3fc5ff;
+    outline-offset: -3px;
 }
 
 .achievement-content {
@@ -376,6 +511,107 @@ iframe {
 
 .achievement-results li {
     padding-left: 4px;
+}
+
+.achievement-toggle {
+    display: block;
+    min-width: 180px;
+    margin: 32px auto 0;
+    padding: 12px 22px;
+    border: 1px solid rgba(123, 215, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(63, 197, 255, 0.1);
+    color: #b9e8ff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.achievement-toggle:hover {
+    transform: translateY(-2px);
+    border-color: #3fc5ff;
+    background: rgba(63, 197, 255, 0.18);
+}
+
+.achievement-toggle[hidden],
+.back-to-top[hidden] {
+    display: none;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgba(123, 215, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(12, 31, 57, 0.82);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    color: #7bd7ff;
+    cursor: pointer;
+    font-size: 24px;
+    line-height: 1;
+    backdrop-filter: blur(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+    background: rgba(28, 68, 105, 0.92);
+}
+
+.lightbox {
+    position: fixed;
+    width: min(92vw, 1000px);
+    max-width: none;
+    max-height: 92vh;
+    margin: auto;
+    padding: 18px;
+    overflow: visible;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    background: #0c1f39;
+    color: #ffffff;
+}
+
+.lightbox::backdrop {
+    background: rgba(2, 10, 20, 0.84);
+    backdrop-filter: blur(6px);
+}
+
+.lightbox-image {
+    width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.lightbox-caption {
+    margin-top: 12px;
+    color: #dfeefb;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: #183752;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 24px;
 }
 
 .program-section {
@@ -488,6 +724,133 @@ iframe {
         background-attachment: scroll;
     }
 
+    .navbar {
+        height: 76px;
+        justify-content: space-between;
+        padding: 8px 5%;
+    }
+
+    .navbar::before {
+        top: 8px;
+        right: 3%;
+        bottom: 8px;
+        left: 3%;
+        width: auto;
+        height: auto;
+        transform: none;
+        border-radius: 20px;
+    }
+
+    .navbar.is-scrolled::before {
+        transform: none;
+    }
+
+    .logo-text,
+    .navbar.is-scrolled .logo-text {
+        position: relative;
+        top: auto;
+        left: auto;
+    }
+
+    .navbar.is-scrolled .logo {
+        width: 44px;
+    }
+
+    .nav-toggle {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        width: 44px;
+        height: 44px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        margin-left: auto;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 12px;
+        background: rgba(12, 31, 57, 0.28);
+        cursor: pointer;
+    }
+
+    .nav-toggle span {
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: #f2f8ff;
+        transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+    }
+
+    .navbar.is-scrolled .nav-toggle {
+        border-color: rgba(16, 42, 67, 0.18);
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .navbar.is-scrolled .nav-toggle span {
+        background: #263649;
+    }
+
+    .navbar.is-menu-open .nav-toggle span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .navbar.is-menu-open .nav-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar.is-menu-open .nav-toggle span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .nav-links,
+    .navbar.is-scrolled .nav-links {
+        position: absolute;
+        top: calc(100% - 2px);
+        right: 5%;
+        left: 5%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        width: auto;
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        background: rgba(12, 31, 57, 0.96);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        visibility: hidden;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .navbar.is-menu-open .nav-links {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+    .navbar.is-scrolled .nav-links a,
+    .navbar.is-scrolled .nav-links .nav-home {
+        color: #f2f8ff;
+    }
+
+    .navbar.is-scrolled .nav-links a:hover,
+    .navbar.is-scrolled .nav-links a:active,
+    .navbar.is-scrolled .nav-links a:focus-visible,
+    .navbar.is-scrolled .nav-links a.is-active {
+        color: #3fc5ff;
+    }
+
+    .nav-links a,
+    .navbar.is-scrolled .nav-links a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 10px;
+    }
+
     .vision-mission-grid,
     .achievement-grid,
     .program-grid {
@@ -516,23 +879,14 @@ iframe {
         background-position: 58% center;
     }
 
-    .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 18px 5%;
+    .history-section,
+    .cards-section,
+    .site-footer {
+        scroll-margin-top: 150px;
     }
 
     .logo {
         width: 58px;
-    }
-
-    .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 12px;
-        width: 100%;
-        padding-top: 0;
     }
 
     .nav-links a {
@@ -578,8 +932,29 @@ iframe {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     .hero {
         background-attachment: scroll;
+    }
+
+    .navbar::before,
+    .logo-text,
+    .logo,
+    .nav-links,
+    .nav-links a,
+    .nav-toggle span,
+    .back-to-top,
+    .achievement-toggle,
+    .reveal {
+        transition: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 }
 

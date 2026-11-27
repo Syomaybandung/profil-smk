@@ -15,30 +15,37 @@
 
 <body>
 
+    <!-- NAVIGASI -->
+    <header class="navbar">
+
+        <a href="#beranda" class="logo-text">
+            <img
+                src="img/logo.png"
+                alt="SMK BRANTAS KARANGKATES"
+                class="logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+            <span style="display:none;">SMK BRANTAS KARANGKATES</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-controls="main-navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="main-navigation" aria-label="Navigasi utama">
+            <a href="#beranda" class="nav-home">Beranda</a>
+            <a href="#sejarah">Sejarah</a>
+            <a href="#visi-misi">Visi&Misi</a>
+            <a href="#prestasi">Prestasi</a>
+            <a href="#program-keahlian">Keahlian</a>
+            <a href="#pesanan">Kontak</a>
+        </nav>
+
+    </header>
+
     <section class="hero" id="beranda">
-
-        <!-- NAVIGASI -->
-        <header class="navbar">
-
-            <a href="#beranda" class="logo-text">
-                <img
-                    src="img/logo.png"
-                    alt="SMK BRANTAS KARANGKATES"
-                    class="logo"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                >
-                <span style="display:none;">SMK BRANTAS KARANGKATES</span>
-            </a>
-
-            <nav class="nav-links">
-                <a href="#sejarah">Sejarah</a>
-                <a href="#visi-misi">Visi&Misi</a>
-                <a href="#prestasi">Prestasi</a>
-                <a href="#program-keahlian">Keahlian</a>
-                <a href="#pesanan">Kontak</a>
-            </nav>
-
-        </header>
 
         <!-- JUDUL -->
         <main class="hero-content">
@@ -124,7 +131,7 @@
             <h2 class="section-title">Ragam Prestasi dan Penghargaan Yang Sudah Diraih</h2>
             <p class="section-intro">Prestasi bukanlah tentang menjadi yang terbaik dari orang lain, tapi tentang menjadi yang terbaik dari diri kita yang kemarin. Setiap usaha kecil yang kamu lakukan hari ini adalah satu langkah menuju prestasi besar di masa depan.</p>
 
-            <div class="achievement-grid">
+            <div class="achievement-grid" id="achievement-grid">
                 <article class="card achievement-card">
                     <img src="img/prestasi3.jpg" alt="Prestasi Paskibraka" class="achievement-image">
                     <div class="achievement-content">
@@ -190,7 +197,7 @@
                 </article>
 
                 <article class="card achievement-card">
-                    <img src="img/o2sn.jpg" alt="SMK Brantas Karangkates Sumberpucung Lolos O2SN Ke Propinsi Cabor Bulutangkis" class="acievement-image">
+                    <img src="img/o2sn.jpg" alt="SMK Brantas Karangkates Sumberpucung Lolos O2SN Ke Propinsi Cabor Bulutangkis" class="achievement-image">
                     <div class="achievement-content">
                         <h3>SMK Brantas Karangkates Sumberpucung Lolos O2SN Ke Propinsi Cabor Bulutangkis</h3>
                         <p>SMK Brantas Karangkates Sumberpucung Lolos O2SN Ke Propinsi Cabor Bulutangkis
@@ -198,6 +205,9 @@
                     </div>
                 </article>
             </div>
+            <button class="achievement-toggle" type="button" aria-controls="achievement-grid" aria-expanded="false" hidden>
+                Lihat selengkapnya
+            </button>
         </div>
     </section>
 
@@ -255,7 +265,7 @@
                     <h3>Kuliner</h3>
                     <p class="program-label">Konsentrasi Keahlian</p>
                     <ul class="concentration-list">
-                        <li>Kuliner</li>
+                        <li>Tata Boga</li>
                     </ul>
                 </article>
 
@@ -308,8 +318,19 @@
             </section>
         </div>
 
-        <p class="footer-copyright">&copy; 2026 SMK Brantas Karangkates</p>
+        <p class="footer-copyright">&copy; <span id="current-year">2026</span> SMK Brantas Karangkates</p>
     </footer>
 
+    <button class="back-to-top" type="button" aria-label="Kembali ke atas" hidden>
+        <span aria-hidden="true">&uarr;</span>
+    </button>
+
+    <dialog class="lightbox" aria-labelledby="lightbox-caption">
+        <button class="lightbox-close" type="button" aria-label="Tutup foto">&times;</button>
+        <img class="lightbox-image" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+    </dialog>
+
+    <script src="js/main.js" defer></script>
 </body>
 </html>
